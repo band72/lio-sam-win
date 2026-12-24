@@ -1,0 +1,31 @@
+[workspace]
+name = "lio-sam-win"
+version = "0.2.0"
+description = "Windows build of lio-sam-offline: libraries and build tools from conda-forge"
+channels = ["conda-forge"]
+platforms = ["win-64"]
+
+[dependencies]
+# Build tools (the compiler is Visual Studio 2022's MSVC, found by build.ps1)
+cmake = ">=3.24"
+ninja = "*"
+pkg-config = "*"
+# Mapping libraries. GTSAM is built from source by build.ps1 (see deps/gtsam/README.md); these are its dependencies.
+libboost-devel = "*"
+tbb-devel = "*"
+metis = "*"
+eigen = "*"
+pcl = "*"
+opencv = "*"
+yaml-cpp = "*"
+lz4-c = "*"
+zstd = "*"
+proj = "*"
+libsqlite = "*"
+sqlite = "*"
+bzip2 = "*"
+# Viewer
+qt6-main = "*"
+vtk-base = "*"
+# Tests
+gtest = "*"

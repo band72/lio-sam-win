@@ -1,67 +1,62 @@
 # lio-sam-win
 
-**Native Windows build of LIO-SAM Studio: ROS 2 Jazzy + LIO-SAM compiled with MSVC.**
+**[lio-sam-offline](https://github.com/band72/lio-sam-offline) for Windows: turns a recorded lidar and IMU survey into
+a 3D map, without ROS, ROS 2 or WSL.**
 
-A true Windows application with no Linux or WSL component. It packages ROS 2 Jazzy for Windows, GTSAM, PCL
-and OpenCV built with Visual Studio, the LIO-SAM SLAM nodes, RViz2, and the LIO-SAM Studio GUI and
-processing tools into one signed installer.
+The same programs as on Linux, built with Visual Studio: **LIO-SAM Viewer**, the desktop program that builds,
+corrects and exports maps, and **`lio-sam-offline`**, the command line. They read ROS 1 and ROS 2 recordings
+(`.bag`, `.db3`, `.mcap`) directly, so no ROS installation is needed to process them.
 
-> **Status: planning / scaffolding.** Nothing is built yet. See [TODO.md](TODO.md).
+> **Status: early.** Builds and passes upstream's tests on Windows 11. Not yet checked on a real recording on
+> Windows. See [TODO.md](TODO.md).
 
-This is **Route B** of the [Windows packaging analysis](https://github.com/band72/LIO-SAM-V2/blob/main/Enabling%20Windows%20Capable%20Solution.md):
-estimated **~8–12 weeks** plus ongoing maintenance, **high risk** (mainly building GTSAM with MSVC).
+## Use it
 
-## Approach
+Download `lio-sam-win-<version>-x64.zip` from the releases, unzip it anywhere and double-click
+**LIO-SAM Viewer.cmd**. Nothing has to be installed: every library is in the folder.
 
-- `upstream/` is a pinned, unmodified submodule of [LIO-SAM-V2](https://github.com/band72/LIO-SAM-V2).
-- Windows-specific changes live in `patches/` and are applied at build time. Each patch is a candidate to
-  upstream into LIO-SAM-V2 behind platform checks, so `patches/` should shrink over time.
-- Third-party C++ dependencies come from **conda-forge via pixi**, the same toolchain ROS 2 Jazzy uses on
-  Windows, so ROS and LIO-SAM share one set of DLLs. Anything missing is built from source with a pinned
-  manifest in `deps/`.
+Needs Windows 10 or 11 (64-bit) and a processor with AVX2 (Intel since 2013, AMD since 2015).
 
-## Requirements
+How to use the programs: [lio-sam-offline's guide](https://github.com/band72/lio-sam-offline/tree/main/docs/guide).
+On Windows, run `lio-sam-offline.cmd` (or `bin\lio-sam-offline.exe`) where the guide says `lio-sam-offline`.
 
-**Build machine:** Windows 10 22H2 or Windows 11 25H2 x64, **Visual Studio 2019 Build Tools (MSVC v142)**,
-pixi, and the ROS 2 Jazzy Windows binary, set up per the ROS 2 Jazzy Windows install guide, under a short path
-such as `C:\pixi_ws` with long paths enabled.
+## Build it
 
-**End users:** Windows 11 25H2/26H2 or Windows 10 22H2 (while ESU lasts, to 2027-10-12), x64, 16 GB RAM
-recommended, ~3 GB disk for the install.
+You need:
 
-> ROS 2 Jazzy's Windows guide states that only Windows 10 is supported upstream. Windows 11 support is this
-> project's responsibility and must be covered by its own testing.
+- **Visual Studio 2022 or later** with the *Desktop development with C++* workload (the free Community or
+  Build Tools edition is enough)
+- **[pixi](https://pixi.sh)**, which fetches the libraries from conda-forge
+- **git**
 
-Full version matrix: see [TODO.md](TODO.md#target-platforms-and-versions-reviewed-2026-11).
+```powershell
+git clone --recurse-submodules https://github.com/band72/lio-sam-win.git
+cd lio-sam-win
+.\build.ps1 -Package
+```
 
-## Repository layout
+The first build takes about 30 minutes and needs the internet: it installs about 3 GB of libraries into
+`.pixi\` and builds GTSAM. Later builds take a few minutes. The result is in `dist\`; the programs are also in
+`build\lio-sam\` and `build\lio-sam\plugins\viewer\`. Nothing is installed outside the folder.
+
+| Option | |
+|---|---|
+| `-Package` | also make the zip in `dist\` |
+| `-SkipTests` | do not build or run the tests |
+| `-Jobs N` | compile with N processes (default: all cores) |
+| `-BuildDir PATH` | build somewhere else (default: `build\`) |
+
+## How it works
 
 | Path | Purpose |
 |---|---|
-| `upstream/` | Git submodule → `LIO-SAM-V2` (`ros2` branch). **Not modified here.** |
-| `deps/` | `pixi.toml`/`pixi.lock` and source-build scripts: GTSAM 4.2, PCL, OpenCV, Eigen, Boost, TBB, `pcl_conversions`, `cv_bridge` |
-| `patches/` | Windows portability patches applied to `upstream/` at build time |
-| `gui/` | Windows process-launch layer for the Tk GUI (replaces bash, `setsid`, `killpg`, `pkill`) |
-| `installer/` | Installer definition (WiX or NSIS), DLL bundling, MSVC runtime |
-| `ci/` | GitHub Actions workflows for `windows-2022` / `windows-2025` runners (with VS 2019 Build Tools installed) |
-| `docs/` | Build guide and user guide |
-
-## Getting the source
-
-```bash
-git clone --recurse-submodules https://github.com/band72/lio-sam-win.git
-```
-
-## Known porting work (summary)
-
-| Area | Problem on Windows |
-|---|---|
-| GTSAM 4.2 + `gtsam_unstable` | MSVC build, Boost/TBB, DLL symbol export |
-| `pcl_conversions`, `cv_bridge` | Likely not in the ROS 2 Windows archive; check RoboStack, else build from source |
-| `src/mapOptmization.cpp` | `getenv("HOME")`; `system("rm -rf …")` and `mkdir -p` |
-| PCL point types | MSVC alignment for custom point structs (`EIGEN_ALIGN16`) |
-| GUI (`lio_sam_gui.py`, `lio_sam_record_gui.py`) | `source …setup.bash`, `preexec_fn=os.setsid`, `os.killpg`, `pkill` |
-| Live recording | `ouster-ros` driver is Linux-only |
+| `upstream/` | git submodule: [lio-sam-offline](https://github.com/band72/lio-sam-offline), pinned to a commit. Not changed here |
+| `patches/` | the changes Windows needs, applied to a copy of `upstream/` at build time. Each is written so that Linux is unaffected, to be offered upstream; see [patches/](patches/README.md) |
+| `pixi.toml`, `pixi.lock` | the libraries, from conda-forge: PCL, OpenCV, Eigen, Boost, TBB, PROJ, Qt 6, VTK and others |
+| `deps/gtsam/` | GTSAM 4.2.2, built from source to match conda-forge's PCL; see [why](deps/gtsam/README.md) |
+| `build.ps1` | builds everything: libraries, GTSAM, the programs, the tests |
+| `installer/` | makes the portable zip: the programs with every DLL, Qt's plugins, PROJ's data and the C++ runtime |
+| `.github/workflows/` | the same build on GitHub's Windows machines |
 
 ## License and attribution
 
@@ -69,7 +64,7 @@ Based on **LIO-SAM** by Tixiao Shan et al. (IROS 2020), which is licensed under 
 (© 2020 Tixiao Shan, © 2021 Christoph Gruber), and on LeGO-LOAM (BSD 3-Clause, © 2018 Robust Field Autonomy
 Lab). Code derived from either stays under BSD 3-Clause; see [licenses/](licenses/). New code written for this
 project is MIT (see [LICENSE](LICENSE)). Full details, the paper citations and BibTeX are in
-[NOTICE.md](NOTICE.md).
+[NOTICE.md](NOTICE.md). The zip also lists every bundled library and its licence in `THIRD_PARTY_NOTICES.txt`.
 
 If you use this project, please cite: T. Shan et al., "LIO-SAM: Tightly-coupled Lidar Inertial Odometry via
 Smoothing and Mapping," IROS 2020, pp. 5135–5142,

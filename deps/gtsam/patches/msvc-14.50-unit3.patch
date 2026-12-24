@@ -1,0 +1,15 @@
+--- a/gtsam/CMakeLists.txt
++++ b/gtsam/CMakeLists.txt
+@@ -105,6 +105,12 @@
+ 
+ # BUILD_SHARED_LIBS automatically defines static/shared libs:
+ add_library(gtsam ${gtsam_srcs})
++
++# The optimizer of MSVC 14.50 (Visual Studio 2026) does not finish Unit3.cpp, with or without AVX2. /Ob0 too:
++# its inliner stays on with /Od after /Ob2.
++if(MSVC AND MSVC_VERSION GREATER_EQUAL 1950)
++  set_source_files_properties(geometry/Unit3.cpp PROPERTIES COMPILE_OPTIONS "/Od;/Ob0")
++endif()
+ target_link_libraries(gtsam PUBLIC ${GTSAM_BOOST_LIBRARIES})
+ target_link_libraries(gtsam PUBLIC ${GTSAM_ADDITIONAL_LIBRARIES})
+ 

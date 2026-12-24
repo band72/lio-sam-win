@@ -1,14 +1,14 @@
 # Notices and attribution
 
-`lio-sam-win` is a derivative of **LIO-SAM** by Tixiao Shan et al. It builds on the ROS 2 port of LIO-SAM
-through [LIO-SAM-V2](https://github.com/band72/LIO-SAM-V2), which this repository references as the
-`upstream/` git submodule.
+`lio-sam-win` is a derivative of **LIO-SAM** by Tixiao Shan et al. It builds
+[lio-sam-offline](https://github.com/band72/lio-sam-offline), a ROS-free rebuild of LIO-SAM, for Windows; this
+repository references it as the `upstream/` git submodule and changes it only through the patches in `patches/`.
 
 ## Licenses
 
 | Code | License | Copyright | Text |
 |---|---|---|---|
-| Original LIO-SAM and its ROS 2 port ([TixiaoShan/LIO-SAM](https://github.com/TixiaoShan/LIO-SAM)), and any code in this repository derived from it | **BSD 3-Clause** | © 2020 Tixiao Shan; © 2021 Christoph Gruber | [licenses/LIO-SAM-BSD-3-Clause.txt](licenses/LIO-SAM-BSD-3-Clause.txt) |
+| Original LIO-SAM ([TixiaoShan/LIO-SAM](https://github.com/TixiaoShan/LIO-SAM)), the parts of lio-sam-offline derived from it, and any code in this repository derived from it | **BSD 3-Clause** | © 2020 Tixiao Shan; © 2021 Christoph Gruber | [licenses/LIO-SAM-BSD-3-Clause.txt](licenses/LIO-SAM-BSD-3-Clause.txt) |
 | Portions of LIO-SAM adapted from [LeGO-LOAM](https://github.com/RobustFieldAutonomyLab/LeGO-LOAM) | **BSD 3-Clause** | © 2018 Robust Field Autonomy Lab | [licenses/LeGO-LOAM-BSD-3-Clause.txt](licenses/LeGO-LOAM-BSD-3-Clause.txt) |
 | New code written for this project | **MIT** | © 2026 band72 | [LICENSE](LICENSE) |
 
@@ -55,6 +55,10 @@ GitHub's **"Cite this repository"** button uses [CITATION.cff](CITATION.cff), wh
 
 ## Third-party dependencies
 
-Releases also bundle third-party libraries under their own licenses (for example GTSAM, PCL, OpenCV, Eigen,
-ROS 2 and Qt). These are listed in `THIRD_PARTY_NOTICES.md` when release packaging is added; see
-[TODO.md](TODO.md).
+Releases also bundle third-party libraries under their own licenses: GTSAM (BSD 3-Clause), PCL, OpenCV,
+Eigen, Boost, TBB, PROJ, Qt 6 (LGPL 3, as unmodified DLLs), VTK and others from conda-forge, and the Microsoft
+C++ runtime. `installer/package.ps1` lists each bundled DLL with its package, version and licence, followed by
+the licence texts, in `THIRD_PARTY_NOTICES.txt` in the package.
+
+The GTSAM patches in `deps/gtsam/patches/` come from the conda-forge GTSAM feedstock (BSD 3-Clause, © conda-forge
+contributors), see [deps/gtsam/patches/LICENSE-conda-forge-gtsam-feedstock.txt](deps/gtsam/patches/LICENSE-conda-forge-gtsam-feedstock.txt).

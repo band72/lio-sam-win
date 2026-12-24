@@ -1,5 +1,5 @@
-# Keeps upstream/ (LIO-SAM-V2, ros2 branch) current: Dependabot opens a PR
-# whenever the submodule's branch moves. Review the upstream changes, then merge.
+# Keeps upstream/ (lio-sam-offline, main branch) current: Dependabot opens a PR whenever the
+# submodule's branch moves. Check that patches/ still applies and the Windows build passes, then merge.
 version: 2
 updates:
   - package-ecosystem: "gitsubmodule"
