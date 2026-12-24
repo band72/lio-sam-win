@@ -31,7 +31,7 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
 - [ ] Test file names with non-ASCII characters (the manifest sets the UTF-8 code page) and paths over 260 characters
 - [ ] Offer `patches/` to lio-sam-offline, then delete them here
 - [x] CI passes on GitHub (`windows-2025`, about 20 minutes with GTSAM built)
-- [ ] Make CI a required check on `main`
+- [x] CI is a required check on `main` (ruleset "main: Windows CI must pass")
 
 ## Later
 - [x] Per-user install without admin rights: `installer\install-local.ps1` (Start menu, desktop, PATH, Settings > Apps)
