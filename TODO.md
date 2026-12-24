@@ -10,7 +10,7 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
 |---|---|---|
 | Windows | **Windows 11 24H2 and later, Windows 10 22H2** (while ESU lasts, to 2027-10-12), x64 | No longer tied to ROS 2's "Windows 10 only" |
 | Processor | x64 with **AVX2** | conda-forge's PCL is built for AVX2; see [deps/gtsam](deps/gtsam/README.md) |
-| Compiler | **MSVC 14.4x or later** (Visual Studio 2022 or 2026) | No ROS ABI to match. CI uses VS 2022; built here with VS 2026 (MSVC 14.50) |
+| Compiler | **MSVC 14.4x or later** (Visual Studio 2022 or 2026) | No ROS ABI to match. Built and tested with VS 2026 (MSVC 14.50), locally and on CI |
 | Libraries | **pixi + conda-forge**, locked in `pixi.lock`; GTSAM 4.2.2 from source | |
 | Qt | **6** (conda-forge's VTK uses Qt 6) | Upstream on Ubuntu uses Qt 5; the viewer builds with either |
 
@@ -30,10 +30,12 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
 - [ ] Test the zip on clean Windows 10 22H2 and Windows 11 VMs, without Visual Studio or pixi
 - [ ] Test file names with non-ASCII characters (the manifest sets the UTF-8 code page) and paths over 260 characters
 - [ ] Offer `patches/` to lio-sam-offline, then delete them here
-- [ ] Check that CI passes on GitHub, and make it a required check on `main`
+- [x] CI passes on GitHub (`windows-2025`, about 20 minutes with GTSAM built)
+- [ ] Make CI a required check on `main`
 
 ## Later
-- [ ] Installer (WiX or MSIX): Start menu entry, `.mcap`/`.bag` file association, uninstall
+- [x] Per-user install without admin rights: `installer\install-local.ps1` (Start menu, desktop, PATH, Settings > Apps)
+- [ ] Installer for download (WiX or MSIX): the same, plus `.mcap`/`.bag` file association
 - [ ] Program icon for `lio-sam-viewer.exe` (an `.ico` made from `plugins/viewer/desktop/lio-sam-viewer.svg`)
 - [ ] Code signing (Azure Artifact Signing or an OV certificate) so SmartScreen does not warn
 - [ ] Drop the `msvc-14.50-unit3` GTSAM patch once a Visual Studio update fixes its optimizer

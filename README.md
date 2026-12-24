@@ -15,6 +15,14 @@ corrects and exports maps, and **`lio-sam-offline`**, the command line. They rea
 Download `lio-sam-win-<version>-x64.zip` from the releases, unzip it anywhere and double-click
 **LIO-SAM Viewer.cmd**. Nothing has to be installed: every library is in the folder.
 
+Or install it for yourself, without administrator rights: LIO-SAM Viewer in the Start menu and on the desktop,
+`lio-sam-offline` on your PATH, and an entry in Settings > Apps to uninstall it:
+
+```powershell
+.\installer\install-local.ps1                 # the newest zip in dist\, or -Zip path\to\the.zip
+.\installer\install-local.ps1 -Uninstall      # your maps are not touched
+```
+
 Needs Windows 10 or 11 (64-bit) and a processor with AVX2 (Intel since 2013, AMD since 2015).
 
 How to use the programs: [lio-sam-offline's guide](https://github.com/band72/lio-sam-offline/tree/main/docs/guide).
