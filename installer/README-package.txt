@@ -1,0 +1,23 @@
+LIO-SAM for Windows (lio-sam-win)
+=================================
+
+Turns a recorded lidar and IMU survey into a 3D map. No ROS, WSL or other software is needed:
+everything is in this folder.
+
+Start
+-----
+Double-click "LIO-SAM Viewer.cmd" (or bin\lio-sam-viewer.exe). Choose "Import bag...", pick your recording
+(.mcap, .db3 or .bag) and lidar, then "Run".
+
+The command line program is bin\lio-sam-offline.exe; run it without arguments for help, for example:
+
+    lio-sam-offline.cmd process C:\data\survey.mcap --sensor velodyne/vlp16 --out C:\data\survey-map
+
+Requirements
+------------
+- Windows 10 or 11, 64-bit, with a processor that has AVX2 (Intel since 2013, AMD since 2015).
+- 16 GB of memory is recommended for long recordings.
+- Keep the folder together: the programs need the files beside them. You may move or rename the folder.
+
+Guide: https://github.com/band72/lio-sam-offline/tree/main/docs/guide
+Licences: NOTICE.md, licenses\ and THIRD_PARTY_NOTICES.txt.

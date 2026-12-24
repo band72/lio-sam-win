@@ -1,4 +1,4 @@
 [submodule "upstream"]
 	path = upstream
-	url = https://github.com/band72/LIO-SAM-V2.git
-	branch = ros2
+	url = https://github.com/band72/lio-sam-offline.git
+	branch = main

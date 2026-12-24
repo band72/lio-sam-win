@@ -9,3 +9,5 @@ vcpkg_installed/
 __pycache__/
 *.pyc
 .vs/
+work/
+.pixi/

@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the original LIO-SAM paper as below."
-title: "lio-sam-win: Native Windows build of LIO-SAM Studio"
+title: "lio-sam-win: lio-sam-offline for Windows, without ROS"
 type: software
 authors:
   - alias: band72
 repository-code: "https://github.com/band72/lio-sam-win"
 license: MIT
-keywords: [lidar, slam, lio-sam, surveying, ros2]
+keywords: [lidar, slam, lio-sam, surveying, windows]
 references:
   - type: software
     title: "LIO-SAM"
