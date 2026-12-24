@@ -35,6 +35,8 @@ $GtsamSha256 = 'd4420b7ee16fc51cd9afc1f5171d6a315383fc5b58a6375466e7585d90d36d80
 $GtsamPatches = @('nobuild-examples-timing', 'unvendor-findtbb', 'fix-boost', '1553_1584', 'fix-gtsam-export-4.2.0',
                   'fix-missing-includes', 'fix-eigen5', 'msvc-14.50-unit3')
 $Arch = '/arch:AVX2'  # must match conda-forge's PCL (PCLConfig.cmake: PCL_COMPILE_OPTIONS)
+# Raise when the GTSAM step changes in a way its inputs do not show, to rebuild it everywhere (CI caches included).
+$GtsamRecipe = 2  # 2: licences installed with it
 
 function Write-Step([string]$text) { Write-Host "`n==> $text" -ForegroundColor Cyan }
 
@@ -123,7 +125,7 @@ $env:LIB = "$(Join-Path $EnvLib 'lib');$env:LIB"
 $GtsamDir = Join-Path $BuildDir 'gtsam'
 $GtsamPrefix = Join-Path $GtsamDir 'install'
 $patchFiles = $GtsamPatches | ForEach-Object { Join-Path $Root "deps\gtsam\patches\$_.patch" }
-$gtsamStamp = Get-Stamp (@($GtsamVersion, $GtsamSha256, $Arch, (Get-Sha256 (Join-Path $Root 'pixi.lock'))) +
+$gtsamStamp = Get-Stamp (@($GtsamVersion, $GtsamSha256, $Arch, $GtsamRecipe, (Get-Sha256 (Join-Path $Root 'pixi.lock'))) +
                          ($patchFiles | ForEach-Object { Get-Sha256 $_ }))
 $gtsamStampFile = Join-Path $GtsamPrefix 'lio-sam-win.stamp'
 if ((Test-Path $gtsamStampFile) -and ((Get-Content $gtsamStampFile) -eq $gtsamStamp)) {
@@ -147,6 +149,10 @@ if ((Test-Path $gtsamStampFile) -and ((Get-Content $gtsamStampFile) -eq $gtsamSt
     '-DGTSAM_BUILD_EXAMPLES_ALWAYS=OFF' '-DGTSAM_BUILD_TIMING_ALWAYS=OFF' '-DBoost_USE_STATIC_LIBS=OFF' `
     '-DGTSAM_CMAKE_CONFIGURATION_TYPES=Release'
   Invoke-InEnv cmake --build (Join-Path $GtsamDir 'build') --target install -j $Jobs
+  # With the install, not the source: CI caches only the install, and the package needs the licences.
+  $licences = Join-Path $GtsamPrefix 'share\licenses\gtsam'
+  New-Item -ItemType Directory -Force $licences | Out-Null
+  Copy-Item (Join-Path $src 'LICENSE'), (Join-Path $src 'LICENSE.BSD') $licences
   Set-Content -Path $gtsamStampFile -Value $gtsamStamp
 }
 
