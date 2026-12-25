@@ -11,7 +11,7 @@
     .\build.ps1 -SkipTests  build only
 
 .NOTES
-  Steps: libraries (pixi, conda-forge) -> GTSAM from source -> upstream\ plus patches\ -> build -> test -> package.
+  Steps: libraries (pixi, conda-forge) -> GTSAM from source -> upstream\ (plus patches\, if any) -> build -> test -> package.
 #>
 [CmdletBinding()]
 param(
@@ -45,6 +45,9 @@ function Invoke-Native {
   # as PowerShell's own common parameters.
   $exe = $args[0]
   $rest = @($args | Select-Object -Skip 1)
+  # Only the exit code tells failure. With 'Stop', Windows PowerShell 5.1 would stop at the first line a program
+  # writes to stderr whenever the output is redirected (.\build.ps1 *> build.log).
+  $ErrorActionPreference = 'Continue'
   & $exe @rest
   if ($LASTEXITCODE -ne 0) { throw "$exe $($rest -join ' ') failed with exit code $LASTEXITCODE" }
 }
@@ -156,13 +159,15 @@ if ((Test-Path $gtsamStampFile) -and ((Get-Content $gtsamStampFile) -eq $gtsamSt
   Set-Content -Path $gtsamStampFile -Value $gtsamStamp
 }
 
-# --- lio-sam-offline sources with the Windows patches ----------------------------------------------------
-Write-Step 'lio-sam-offline sources (upstream\ + patches\)'
+# --- lio-sam-offline sources ------------------------------------------------------------------------------
+# lio-sam-offline builds on Windows as it is. patches\ is for a fix needed before upstream has it; usually empty.
+Write-Step 'lio-sam-offline sources (upstream\)'
 if (-not (Test-Path (Join-Path $Root 'upstream\CMakeLists.txt'))) {
   Invoke-Native git -C $Root submodule update --init upstream
 }
 $commit = (& git -C (Join-Path $Root 'upstream') rev-parse HEAD).Trim()
-$patches = @(Get-ChildItem (Join-Path $Root 'patches') -Filter '*.patch' | Sort-Object Name | ForEach-Object FullName)
+$patchDir = Join-Path $Root 'patches'
+$patches = @(if (Test-Path $patchDir) { Get-ChildItem $patchDir -Filter '*.patch' | Sort-Object Name | ForEach-Object FullName })
 $srcStamp = Get-Stamp (@($commit) + ($patches | ForEach-Object { Get-Sha256 $_ }))
 $Src = Join-Path $BuildDir 'src'
 $srcStampFile = Join-Path $BuildDir 'src.stamp'
@@ -173,10 +178,10 @@ if (-not ((Test-Path $srcStampFile) -and ((Get-Content $srcStampFile) -eq $srcSt
   $upstreamTar = Join-Path $Downloads 'upstream.tar'  # not $tar: PowerShell names ignore case, and $Tar is tar.exe
   Invoke-Native git -C (Join-Path $Root 'upstream') -c core.autocrlf=false archive --format=tar -o $upstreamTar $commit
   Invoke-Native $Tar -xf $upstreamTar -C $Src
-  Apply-Patches $Src $patches
+  if ($patches.Count) { Apply-Patches $Src $patches }
   Set-Content -Path $srcStampFile -Value $srcStamp
 }
-Write-Host "upstream $($commit.Substring(0, 7)) with $($patches.Count) patches"
+Write-Host "upstream $($commit.Substring(0, 7))$(if ($patches.Count) { " with $($patches.Count) patches" })"
 
 # --- Build ------------------------------------------------------------------------------------------------
 Write-Step 'Build'
