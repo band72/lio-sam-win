@@ -11,3 +11,15 @@ updates:
     labels:
       - "dependencies"
       - "upstream"
+  # The workflow's actions (checkout, cache, artifacts, setup-pixi), so they do not fall behind GitHub's runners again.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "dependencies"
