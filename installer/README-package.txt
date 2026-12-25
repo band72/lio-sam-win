@@ -18,6 +18,9 @@ Requirements
 - Windows 10 or 11, 64-bit, with a processor that has AVX2 (Intel since 2013, AMD since 2015).
 - 16 GB of memory is recommended for long recordings.
 - Keep the folder together: the programs need the files beside them. You may move or rename the folder.
+- File and folder names may use any language. Paths longer than 260 characters work only once Windows allows
+  them: an administrator sets "Enable Win32 long paths" (Group Policy) or LongPathsEnabled=1 under
+  HKLM\SYSTEM\CurrentControlSet\Control\FileSystem.
 
 Guide: https://github.com/band72/lio-sam-offline/tree/main/docs/guide
 Licences: NOTICE.md, licenses\ and THIRD_PARTY_NOTICES.txt.
