@@ -15,10 +15,11 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
 | Qt | **6** (conda-forge's VTK uses Qt 6) | Upstream on Ubuntu uses Qt 5; the viewer builds with either |
 
 ## Done
-- [x] `upstream/` points at lio-sam-offline, pinned to a commit; Windows changes in `patches/` (3 patches, Linux unchanged)
+- [x] `upstream/` points at lio-sam-offline, pinned to a commit; its Windows changes are upstream, so `patches/` is empty
 - [x] Libraries from conda-forge through pixi; GTSAM 4.2.2 from source with AVX2 to match PCL
 - [x] `build.ps1`: libraries, GTSAM, patches, build, tests, package, in one command
 - [x] All 183 upstream tests pass on Windows 11 (MSVC 14.50), the viewer's included
+- [x] Presets for tuning the mapping, from lio-sam-offline (Settings > Preset)
 - [x] Portable zip: every DLL, Qt plugins, PROJ data and the C++ runtime, nothing to install
 - [x] GitHub Actions workflow on `windows-2025`
 
@@ -29,7 +30,7 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
       they are (AVX2 and MSVC's math library can change the last digits)
 - [ ] Test the zip on clean Windows 10 22H2 and Windows 11 VMs, without Visual Studio or pixi
 - [ ] Test file names with non-ASCII characters (the manifest sets the UTF-8 code page) and paths over 260 characters
-- [ ] Offer `patches/` to lio-sam-offline, then delete them here
+- [x] Offer `patches/` to lio-sam-offline, then delete them here (its pull request 7)
 - [x] CI passes on GitHub (`windows-2025`, about 20 minutes with GTSAM built)
 - [x] CI is a required check on `main` (ruleset "main: Windows CI must pass")
 

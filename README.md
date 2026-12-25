@@ -59,7 +59,7 @@ The first build takes about 30 minutes and needs the internet: it installs about
 | Path | Purpose |
 |---|---|
 | `upstream/` | git submodule: [lio-sam-offline](https://github.com/band72/lio-sam-offline), pinned to a commit. Not changed here |
-| `patches/` | the changes Windows needs, applied to a copy of `upstream/` at build time. Each is written so that Linux is unaffected, to be offered upstream; see [patches/](patches/README.md) |
+| `patches/` | changes only Windows needs, applied to a copy of `upstream/` at build time. None now: lio-sam-offline has them all; see [patches/](patches/README.md) |
 | `pixi.toml`, `pixi.lock` | the libraries, from conda-forge: PCL, OpenCV, Eigen, Boost, TBB, PROJ, Qt 6, VTK and others |
 | `deps/gtsam/` | GTSAM 4.2.2, built from source to match conda-forge's PCL; see [why](deps/gtsam/README.md) |
 | `build.ps1` | builds everything: libraries, GTSAM, the programs, the tests |
