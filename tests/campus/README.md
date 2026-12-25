@@ -16,7 +16,7 @@ intended change, store the new path with `--accept` and commit it.
 
 ## Windows against Linux (2026-12-25)
 
-lio-sam-offline af27e8a, the campus bag, `campus.yaml`. Windows: this repository's package, MSVC 14.50, AVX2,
+lio-sam-offline af27e8a and c2c61c8 (the same path), the campus bag, `campus.yaml`. Windows: this repository's package, MSVC 14.50, AVX2,
 conda-forge's libraries. Linux: upstream's `accepted.csv` (Ubuntu 24.04, GCC, Ubuntu's libraries).
 
 | | Windows | Linux |
