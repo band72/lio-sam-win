@@ -23,6 +23,9 @@ function Invoke-Native {
   # as PowerShell's own common parameters.
   $exe = $args[0]
   $rest = @($args | Select-Object -Skip 1)
+  # Only the exit code tells failure: with 'Stop', Windows PowerShell 5.1 stops at a program's first stderr line
+  # whenever the output is redirected.
+  $ErrorActionPreference = 'Continue'
   & $exe @rest
   if ($LASTEXITCODE -ne 0) { throw "$exe $($rest -join ' ') failed with exit code $LASTEXITCODE" }
 }
@@ -116,10 +119,21 @@ Copy-Item (Join-Path $GtsamPrefix 'share\licenses\gtsam\LICENSE.BSD') (Join-Path
 & (Join-Path $PSScriptRoot 'third-party-notices.ps1') -Bin $bin -EnvDir $EnvDir -Out (Join-Path $stage 'THIRD_PARTY_NOTICES.txt')
 if (-not $?) { throw 'third-party notices failed' }
 Copy-Item (Join-Path $PSScriptRoot 'README-package.txt') (Join-Path $stage 'README.txt')
+# For shortcuts: the programs themselves carry no icon.
+Copy-Item (Join-Path $PSScriptRoot 'icon\lio-sam-viewer.ico') $bin
 
 # Shortcuts at the top of the folder, so people need not look inside bin\.
 Set-Content -Path (Join-Path $stage 'LIO-SAM Viewer.cmd') -Encoding ASCII -Value "@start `"`" `"%~dp0bin\lio-sam-viewer.exe`" %*"
-Set-Content -Path (Join-Path $stage 'lio-sam-offline.cmd') -Encoding ASCII -Value "@`"%~dp0bin\lio-sam-offline.exe`" %*"
+Set-Content -Path (Join-Path $stage 'lio-sam-offline.cmd') -Encoding ASCII -Value @(
+  '@echo off'
+  "`"%~dp0bin\lio-sam-offline.exe`" %*"
+  ':: 0xC000001D, illegal instruction: the programs are compiled for AVX2.'
+  'if %errorlevel% equ -1073741795 ('
+  '  >&2 echo lio-sam-offline needs a processor with AVX2 ^(Intel since 2013, AMD since 2015^). This one does not have it.'
+  '  exit /b -1073741795'
+  ')'
+  'exit /b %errorlevel%'
+)
 
 Write-Host 'Smoke test (only Windows on PATH)'
 & (Join-Path $PSScriptRoot 'smoke-test.ps1') -Package $stage

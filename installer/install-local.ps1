@@ -11,7 +11,8 @@
 #>
 param(
   [string]$Zip = '',
-  [switch]$Uninstall
+  [switch]$Uninstall,
+  [switch]$SkipCpuCheck  # for a processor with AVX2 that an older Windows does not report
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 3.0
@@ -45,6 +46,14 @@ if ($Uninstall) {
   return
 }
 
+# --- Check the processor -------------------------------------------------------------------------------------
+# The programs are compiled for AVX2 (as conda-forge's PCL is) and crash at once without it.
+Add-Type -Namespace LioSam -Name Cpu -MemberDefinition '[DllImport("kernel32.dll")] public static extern bool IsProcessorFeaturePresent(uint feature);'
+if (-not $SkipCpuCheck -and -not [LioSam.Cpu]::IsProcessorFeaturePresent(40)) {  # 40: PF_AVX2_INSTRUCTIONS_AVAILABLE
+  throw ('LIO-SAM needs a processor with AVX2 (Intel since 2013, AMD since 2015), and Windows reports that this one ' +
+         'does not have it. If you are sure it does, run again with -SkipCpuCheck.')
+}
+
 # --- Find the package ----------------------------------------------------------------------------------------
 if (-not $Zip) {
   $dist = Join-Path (Split-Path -Parent $PSScriptRoot) 'dist'
@@ -74,6 +83,8 @@ Remove-Item -Force (Join-Path $Dest 'LIO-SAM Viewer.cmd'), (Join-Path $Dest 'lio
 Copy-Item $PSCommandPath (Join-Path $Dest 'install-local.ps1')  # for the uninstall entry
 
 $viewer = Join-Path $Dest 'bin\lio-sam-viewer.exe'
+$icon = Join-Path $Dest 'bin\lio-sam-viewer.ico'
+if (-not (Test-Path $icon)) { $icon = $viewer }  # packages before 0.2.1 have no .ico
 
 # --- Shortcuts -------------------------------------------------------------------------------------------------
 $shell = New-Object -ComObject WScript.Shell
@@ -82,13 +93,22 @@ foreach ($path in $StartMenu, $Desktop) {
   $lnk.TargetPath = $viewer
   $lnk.WorkingDirectory = [Environment]::GetFolderPath('MyDocuments')
   $lnk.Description = 'Turn a lidar and IMU recording into a 3D map'
-  $lnk.IconLocation = "$viewer,0"
+  $lnk.IconLocation = "$icon,0"
   $lnk.Save()
 }
 
 # --- lio-sam-offline on PATH -----------------------------------------------------------------------------------
 New-Item -ItemType Directory -Force $CmdDir | Out-Null
-Set-Content -Path (Join-Path $CmdDir 'lio-sam-offline.cmd') -Encoding ASCII -Value "@`"%~dp0..\bin\lio-sam-offline.exe`" %*"
+Set-Content -Path (Join-Path $CmdDir 'lio-sam-offline.cmd') -Encoding ASCII -Value @(
+  '@echo off'
+  "`"%~dp0..\bin\lio-sam-offline.exe`" %*"
+  ':: 0xC000001D, illegal instruction: the programs are compiled for AVX2.'
+  'if %errorlevel% equ -1073741795 ('
+  '  >&2 echo lio-sam-offline needs a processor with AVX2 ^(Intel since 2013, AMD since 2015^). This one does not have it.'
+  '  exit /b -1073741795'
+  ')'
+  'exit /b %errorlevel%'
+)
 $userPath = Get-UserPath
 if (-not (($userPath -split ';') | Where-Object { $_.TrimEnd('\') -eq $CmdDir.TrimEnd('\') })) {
   Set-UserPath ((@($userPath -split ';' | Where-Object { $_ }) + $CmdDir) -join ';')
@@ -103,7 +123,7 @@ $values = @{
   DisplayVersion  = $version
   Publisher       = 'lio-sam-win'
   InstallLocation = $Dest
-  DisplayIcon     = $viewer
+  DisplayIcon     = $icon
   UninstallString = "`"$ps`" -NoProfile -ExecutionPolicy Bypass -File `"$Dest\install-local.ps1`" -Uninstall"
   URLInfoAbout    = 'https://github.com/band72/lio-sam-win'
 }

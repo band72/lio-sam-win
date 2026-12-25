@@ -1,5 +1,5 @@
 # Keeps upstream/ (lio-sam-offline, main branch) current: Dependabot opens a PR whenever the
-# submodule's branch moves. Check that patches/ still applies and the Windows build passes, then merge.
+# submodule's branch moves. Merge once the Windows build passes. CI also builds upstream's latest main every week.
 version: 2
 updates:
   - package-ecosystem: "gitsubmodule"

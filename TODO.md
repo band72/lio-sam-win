@@ -17,27 +17,33 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
 ## Done
 - [x] `upstream/` points at lio-sam-offline, pinned to a commit; its Windows changes are upstream, so `patches/` is empty
 - [x] Libraries from conda-forge through pixi; GTSAM 4.2.2 from source with AVX2 to match PCL
-- [x] `build.ps1`: libraries, GTSAM, patches, build, tests, package, in one command
+- [x] `build.ps1`: libraries, GTSAM, build, tests, package, in one command
 - [x] All 183 upstream tests pass on Windows 11 (MSVC 14.50), the viewer's included
 - [x] Presets for tuning the mapping, from lio-sam-offline (Settings > Preset)
 - [x] Portable zip: every DLL, Qt plugins, PROJ data and the C++ runtime, nothing to install
 - [x] GitHub Actions workflow on `windows-2025`
 
 ## Next
-- [ ] **Run a real recording** (the campus VLP-16 bag) on Windows and compare the path with Linux
-      (`tests/baseline/check_campus.py`; needs Python on Windows)
-- [ ] Check that the same recording gives exactly the same map on Windows as on Linux, or document how far apart
-      they are (AVX2 and MSVC's math library can change the last digits)
-- [ ] Test the zip on clean Windows 10 22H2 and Windows 11 VMs, without Visual Studio or pixi
-- [ ] Test file names with non-ASCII characters (the manifest sets the UTF-8 code page) and paths over 260 characters
+- [x] Real recording (the campus VLP-16 bag) on Windows: median GPS error 0.307 m, as on Linux; runs are identical
+      to the last digit. The path is 4 cm (median) to 15 cm from Linux's, so Windows has its own accepted path:
+      [tests/campus](tests/campus/README.md)
+- [ ] Test the zip on clean Windows 10 22H2 and Windows 11 VMs, without Visual Studio or pixi. CI now tests it on a
+      second image, `windows-2022`, which is not clean (Windows Sandbox would do, but needs an administrator)
+- [x] File names with non-ASCII characters work (the zip ran from `Prüfung Ω test`)
+- [ ] Paths over 260 characters: need Windows' LongPathsEnabled, which is off on the test machine; documented in
+      the zip's README.txt, not tested
 - [x] Offer `patches/` to lio-sam-offline, then delete them here (its pull request 7)
+- [x] CI builds lio-sam-offline's latest main every Monday, to catch upstream changes that break Windows
 - [x] CI passes on GitHub (`windows-2025`, about 20 minutes with GTSAM built)
 - [x] CI is a required check on `main` (ruleset "main: Windows CI must pass")
 
 ## Later
 - [x] Per-user install without admin rights: `installer\install-local.ps1` (Start menu, desktop, PATH, Settings > Apps)
 - [ ] Installer for download (WiX or MSIX): the same, plus `.mcap`/`.bag` file association
-- [ ] Program icon for `lio-sam-viewer.exe` (an `.ico` made from `plugins/viewer/desktop/lio-sam-viewer.svg`)
+- [x] Icon for the shortcuts and Settings > Apps: `installer/icon/lio-sam-viewer.ico`, made from upstream's SVG
+- [ ] The same icon inside `lio-sam-viewer.exe` (taskbar, Explorer): needs a Windows resource file in lio-sam-offline
+- [x] Clear message instead of a silent crash on a processor without AVX2: `install-local.ps1` checks, and
+      `lio-sam-offline.cmd` explains the crash
 - [ ] Code signing (Azure Artifact Signing or an OV certificate) so SmartScreen does not warn
 - [ ] Drop the `msvc-14.50-unit3` GTSAM patch once a Visual Studio update fixes its optimizer
 - [ ] Move to GTSAM 4.3 when lio-sam-offline does
