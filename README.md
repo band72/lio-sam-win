@@ -36,8 +36,8 @@ Needs Windows 10 or 11 (64-bit) and a processor with AVX2 (Intel since 2013, AMD
 
 How to use the programs: in the viewer, **Help > Step-by-step guide** (F1) goes through a whole job, from the recording to
 the report, and works without the internet. The same [guide](https://github.com/band72/lio-sam-offline/tree/main/docs/guide)
-is on the web, kept with the Linux version. Skip its installation page, which is for Linux.
-On Windows, run `lio-sam-offline.cmd` (or `bin\lio-sam-offline.exe`) where the guide says `lio-sam-offline`.
+is on the web, kept with the Linux version; its [Install page](https://github.com/band72/lio-sam-offline/blob/main/docs/guide/install.md#windows-10-and-11)
+has a part for Windows. Run `lio-sam-offline.cmd` (or `bin\lio-sam-offline.exe`) where the guide says `lio-sam-offline`.
 
 ## Build it
 
