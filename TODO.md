@@ -22,6 +22,7 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
 - [x] Presets for tuning the mapping, from lio-sam-offline (Settings > Preset)
 - [x] Trajectory tools, from lio-sam-offline: import, compare, correct and export the path;
       errors at surveyed points in the survey report
+- [x] H and V boxes for each surveyed point, from lio-sam-offline: correct it horizontally, vertically or both
 - [x] Portable zip: every DLL, Qt plugins, PROJ data and the C++ runtime, nothing to install
 - [x] GitHub Actions workflow on `windows-2025`
 
