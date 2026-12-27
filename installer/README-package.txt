@@ -22,6 +22,6 @@ Requirements
   them: an administrator sets "Enable Win32 long paths" (Group Policy) or LongPathsEnabled=1 under
   HKLM\SYSTEM\CurrentControlSet\Control\FileSystem.
 
-Guide: in the viewer, Help > Step-by-step guide (F1); no internet needed. Its Install page is for Linux: skip it.
+Guide: in the viewer, Help > Step-by-step guide (F1); no internet needed.
 On the web: https://github.com/band72/lio-sam-offline/tree/main/docs/guide
 Licences: NOTICE.md, licenses\ and THIRD_PARTY_NOTICES.txt.

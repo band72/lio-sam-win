@@ -24,7 +24,7 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
       errors at surveyed points in the survey report
 - [x] H and V boxes for each surveyed point, from lio-sam-offline: correct it horizontally, vertically or both
 - [x] Move the whole map onto known control as the last step, from lio-sam-offline: shift and turn, no bending
-- [x] Menu bar and a Help window with a step-by-step guide, from lio-sam-offline
+- [x] Menu bar and a Help window with a step-by-step guide, from lio-sam-offline; its Install page covers Windows
 - [x] Portable zip: every DLL, Qt plugins, PROJ data and the C++ runtime, nothing to install
 - [x] GitHub Actions workflow on `windows-2025`
 
@@ -34,7 +34,6 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
       [tests/campus](tests/campus/README.md)
 - [ ] Try the trajectory tools with a real post-processed GNSS/INS file (such as SBET from POSPac) and real surveyed
       check points; so far only with files made by the tests and by the program itself
-- [ ] Windows instructions on the Install page of the Help window; that page is for Linux
 - [ ] Test the zip on clean Windows 10 22H2 and Windows 11 VMs, without Visual Studio or pixi. CI now tests it on a
       second image, `windows-2022`, which is not clean (Windows Sandbox would do, but needs an administrator)
 - [x] File names with non-ASCII characters work (the zip ran from `Prüfung Ω test`)
