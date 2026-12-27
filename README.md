@@ -1,13 +1,21 @@
 # lio-sam-win
 
-**[lio-sam-offline](https://github.com/band72/lio-sam-offline) for Windows: turns a recorded lidar and IMU survey into
-a 3D map, without ROS, ROS 2 or WSL.**
+![A map in LIO-SAM Viewer, seen from above and coloured by height: buildings, rows of trees, open ground, and the recorded path through them](docs/images/viewer-map.png)
 
-The same programs as on Linux, built with Visual Studio: **LIO-SAM Viewer**, the desktop program that builds,
-corrects and exports maps, and **`lio-sam-offline`**, the command line. They read ROS 1 and ROS 2 recordings
-(`.bag`, `.db3`, `.mcap`) directly, so no ROS installation is needed to process them.
+**The Windows version: turns a recorded lidar and IMU survey into a 3D map, without ROS, ROS 2 or WSL.**
 
-> **Status: early.** Passes upstream's tests on Windows 11, and maps one real recording (Velodyne VLP-16, 408 s) as
+| Version | Runs on | Needs ROS? |
+|---|---|---|
+| **lio-sam-win** (this one) | **Windows** 10 and 11 | No |
+| **[lio-sam-offline](https://github.com/band72/lio-sam-offline)** | **Linux** (Ubuntu 24.04) | No |
+| **[lio-sam-wsl](https://github.com/band72/lio-sam-wsl)**: LIO-SAM Studio, a different program | **Windows 11 through WSL2** | ROS 2 Jazzy, which comes with it |
+
+It has the same two programs as the Linux version: **LIO-SAM Viewer**, the desktop program that builds, corrects and
+exports maps, and a command line, which is called `lio-sam-offline` on Windows too. They read ROS 1 and ROS 2 recordings
+(`.bag`, `.db3`, `.mcap`) directly, so no ROS installation is needed to process them. Paths can be compared with
+and corrected to a better trajectory, and exchanged as SBET, CSV, TUM and other formats.
+
+> **Status: early.** Passes the Linux version's tests on Windows 11, and maps one real recording (Velodyne VLP-16, 408 s) as
 > accurately as on Linux: median GPS error 0.307 m ([details](tests/campus/README.md)). Not yet tried on a clean PC.
 > See [TODO.md](TODO.md).
 
@@ -26,7 +34,8 @@ Or install it for yourself, without administrator rights: LIO-SAM Viewer in the 
 
 Needs Windows 10 or 11 (64-bit) and a processor with AVX2 (Intel since 2013, AMD since 2015).
 
-How to use the programs: [lio-sam-offline's guide](https://github.com/band72/lio-sam-offline/tree/main/docs/guide).
+How to use the programs: [the guide](https://github.com/band72/lio-sam-offline/tree/main/docs/guide), kept with the Linux
+version. Skip its installation page, which is for Linux.
 On Windows, run `lio-sam-offline.cmd` (or `bin\lio-sam-offline.exe`) where the guide says `lio-sam-offline`.
 
 ## Build it
@@ -59,7 +68,7 @@ The first build takes about 30 minutes and needs the internet: it installs about
 
 | Path | Purpose |
 |---|---|
-| `upstream/` | git submodule: [lio-sam-offline](https://github.com/band72/lio-sam-offline), pinned to a commit. Not changed here |
+| `upstream/` | the source code, shared with the Linux version: git submodule of [lio-sam-offline](https://github.com/band72/lio-sam-offline), pinned to a commit. Not changed here |
 | `patches/` | changes only Windows needs, applied to a copy of `upstream/` at build time. None now: lio-sam-offline has them all; see [patches/](patches/README.md) |
 | `pixi.toml`, `pixi.lock` | the libraries, from conda-forge: PCL, OpenCV, Eigen, Boost, TBB, PROJ, Qt 6, VTK and others |
 | `deps/gtsam/` | GTSAM 4.2.2, built from source to match conda-forge's PCL; see [why](deps/gtsam/README.md) |
