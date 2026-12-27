@@ -7,8 +7,9 @@ The same programs as on Linux, built with Visual Studio: **LIO-SAM Viewer**, the
 corrects and exports maps, and **`lio-sam-offline`**, the command line. They read ROS 1 and ROS 2 recordings
 (`.bag`, `.db3`, `.mcap`) directly, so no ROS installation is needed to process them.
 
-> **Status: early.** Builds and passes upstream's tests on Windows 11. Not yet checked on a real recording on
-> Windows. See [TODO.md](TODO.md).
+> **Status: early.** Passes upstream's tests on Windows 11, and maps one real recording (Velodyne VLP-16, 408 s) as
+> accurately as on Linux: median GPS error 0.307 m ([details](tests/campus/README.md)). Not yet tried on a clean PC.
+> See [TODO.md](TODO.md).
 
 ## Use it
 

@@ -20,6 +20,7 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
 - [x] `build.ps1`: libraries, GTSAM, build, tests, package, in one command
 - [x] All 183 upstream tests pass on Windows 11 (MSVC 14.50), the viewer's included
 - [x] Presets for tuning the mapping, from lio-sam-offline (Settings > Preset)
+- [x] Trajectory tools, from lio-sam-offline: import, compare, correct and export the path
 - [x] Portable zip: every DLL, Qt plugins, PROJ data and the C++ runtime, nothing to install
 - [x] GitHub Actions workflow on `windows-2025`
 
