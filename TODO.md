@@ -1,6 +1,6 @@
 # TODO: lio-sam-win
 
-Windows build of [lio-sam-offline](https://github.com/band72/lio-sam-offline), without ROS. Replaces the earlier plan
+The Windows version of [lio-sam-offline](https://github.com/band72/lio-sam-offline), which is for Linux. Neither needs ROS. Replaces the earlier plan
 to port LIO-SAM-V2 with ROS 2 Jazzy for Windows (reviewed 2026-11): lio-sam-offline reads recordings itself, so
 ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
 
@@ -18,7 +18,7 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
 - [x] `upstream/` points at lio-sam-offline, pinned to a commit; its Windows changes are upstream, so `patches/` is empty
 - [x] Libraries from conda-forge through pixi; GTSAM 4.2.2 from source with AVX2 to match PCL
 - [x] `build.ps1`: libraries, GTSAM, build, tests, package, in one command
-- [x] All 252 upstream tests pass on Windows 11 (MSVC 14.50), the viewer's included
+- [x] All 263 upstream tests pass on Windows 11 (MSVC 14.50), the viewer's included
 - [x] Presets for tuning the mapping, from lio-sam-offline (Settings > Preset)
 - [x] Trajectory tools, from lio-sam-offline: import, compare, correct and export the path;
       errors at surveyed points in the survey report
@@ -29,6 +29,8 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
 - [x] Real recording (the campus VLP-16 bag) on Windows: median GPS error 0.307 m, as on Linux; runs are identical
       to the last digit. The path is 4 cm (median) to 15 cm from Linux's, so Windows has its own accepted path:
       [tests/campus](tests/campus/README.md)
+- [ ] Try the trajectory tools with a real post-processed GNSS/INS file (such as SBET from POSPac) and real surveyed
+      check points; so far only with files made by the tests and by the program itself
 - [ ] Test the zip on clean Windows 10 22H2 and Windows 11 VMs, without Visual Studio or pixi. CI now tests it on a
       second image, `windows-2022`, which is not clean (Windows Sandbox would do, but needs an administrator)
 - [x] File names with non-ASCII characters work (the zip ran from `Prüfung Ω test`)

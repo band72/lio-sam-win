@@ -31,3 +31,14 @@ The two paths start to differ at the second keyframe, by 3 mm: Windows builds wi
 differs from the start. 180 of the 588 keyframes are taken at a slightly different moment, which is why upstream's
 check, comparing keyframe by keyframe, reports up to 1.28 m. Accuracy against GPS is the same, so Windows keeps
 its own accepted path.
+
+## New accepted path (2026-12-27)
+
+From 97d29af on, the start of the path is held firmly, so that recordings of many kilometres can be mapped. That changes
+only rounding, but rounding adds up. Paths compared with the one accepted before:
+
+| | Difference | Median GPS error |
+|---|---|---|
+| Everything new except the start (the long recordings' other fix) | none | 0.307 m |
+| 97d29af | up to 4.3 mm and 0.0003 rad, 588 keyframes | 0.307 m |
+| For comparison: the old, loose start, changed by a meaningless 1% | 589 keyframes instead of 588 | 0.307 m |
