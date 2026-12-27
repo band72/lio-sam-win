@@ -107,6 +107,14 @@ if (-not (Test-Path (Join-Path $projData 'proj.db'))) { throw "$projData\proj.db
 New-Item -ItemType Directory -Force (Join-Path $stage 'share') | Out-Null
 Copy-Item -Recurse $projData (Join-Path $stage 'share\proj')
 
+Write-Host 'Ouster recorder'
+# A Python program of its own; its README says how to set it up.
+$recorder = Join-Path $stage 'recorder'
+New-Item -ItemType Directory -Force $recorder | Out-Null
+foreach ($file in 'ouster_record.py', 'requirements.txt', 'os64-indoor.yaml', 'README.md') {
+  Copy-Item (Join-Path $BuildDir "src\plugins\recorder\$file") $recorder
+}
+
 Write-Host 'Documents and licences'
 $docs = Join-Path $stage 'licenses'
 New-Item -ItemType Directory -Force $docs | Out-Null

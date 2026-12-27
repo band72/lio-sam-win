@@ -17,6 +17,7 @@ lio-sam-win-<version>-x64\
   LIO-SAM Viewer.cmd        starts bin\lio-sam-viewer.exe
   lio-sam-offline.cmd       runs bin\lio-sam-offline.exe
   bin\                      the programs, their DLLs, Qt plugins, qt.conf
+  recorder\                 records an Ouster lidar; needs Python (from upstream/plugins/recorder)
   share\proj\               coordinate systems, found by PROJ beside its DLL
   licenses\  NOTICE.md  THIRD_PARTY_NOTICES.txt  README.txt
 ```

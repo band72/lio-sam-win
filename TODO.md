@@ -25,6 +25,8 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
 - [x] H and V boxes for each surveyed point, from lio-sam-offline: correct it horizontally, vertically or both
 - [x] Move the whole map onto known control as the last step, from lio-sam-offline: shift and turn, no bending
 - [x] Menu bar and a Help window with a step-by-step guide, from lio-sam-offline; its Install page covers Windows
+- [x] Record an Ouster without ROS, from lio-sam-offline; in the zip's `recorder` folder. Tried on an OS1-64 standing still
+- [ ] Map a recording made with it in motion
 - [x] Portable zip: every DLL, Qt plugins, PROJ data and the C++ runtime, nothing to install
 - [x] GitHub Actions workflow on `windows-2025`
 

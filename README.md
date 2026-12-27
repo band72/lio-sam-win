@@ -39,6 +39,10 @@ the report, and works without the internet. The same [guide](https://github.com/
 is on the web, kept with the Linux version; its [Install page](https://github.com/band72/lio-sam-offline/blob/main/docs/guide/install.md#windows-10-and-11)
 has a part for Windows. Run `lio-sam-offline.cmd` (or `bin\lio-sam-offline.exe`) where the guide says `lio-sam-offline`.
 
+**To record an Ouster lidar** without ROS, use the program in the zip's `recorder` folder. It needs Python, and its
+[README](https://github.com/band72/lio-sam-offline/blob/main/plugins/recorder/README.md) says how. Copy the folder somewhere
+of your own first: updating or uninstalling LIO-SAM deletes the program folder.
+
 ## Build it
 
 You need:

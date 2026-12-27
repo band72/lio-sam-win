@@ -34,6 +34,9 @@ function Uninstall-LioSam {
   Get-Process lio-sam-viewer, lio-sam-offline -ErrorAction SilentlyContinue |
     Where-Object { $_.Path -and $_.Path.StartsWith($Dest, [StringComparison]::OrdinalIgnoreCase) } |
     ForEach-Object { throw "LIO-SAM is running (process $($_.Id)); close it first." }
+  # The whole folder is deleted below, and someone may have recorded into its recorder folder.
+  $recordings = @(Get-ChildItem $Dest -Recurse -File -Include *.bag, *.raw -ErrorAction SilentlyContinue)
+  if ($recordings) { throw "Move your recordings out of the program folder first: $($recordings.FullName -join ', ')" }
   foreach ($f in $StartMenu, $Desktop) { if (Test-Path $f) { Remove-Item -Force $f } }
   Remove-FromUserPath $CmdDir
   if (Test-Path $UninstallKey) { Remove-Item -Recurse -Force $UninstallKey }

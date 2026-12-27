@@ -13,6 +13,11 @@ The command line program is bin\lio-sam-offline.exe; run it without arguments fo
 
     lio-sam-offline.cmd process C:\data\survey.mcap --sensor velodyne/vlp16 --out C:\data\survey-map
 
+Record an Ouster lidar
+----------------------
+The folder recorder\ holds a separate program for this. It needs Python (python.org). Copy the folder somewhere of
+your own first, such as Documents, because an update replaces everything here. Then follow its README.md.
+
 Requirements
 ------------
 - Windows 10 or 11, 64-bit, with a processor that has AVX2 (Intel since 2013, AMD since 2015).
