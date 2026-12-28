@@ -27,8 +27,6 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
 - [x] Menu bar and a Help window with a step-by-step guide, from lio-sam-offline; its Install page covers Windows
 - [x] Record an Ouster without ROS, from lio-sam-offline: with Python from the zip's `recorder` folder (tried on an
       OS1-64 standing still), and in the viewer
-- [ ] Record in the viewer from a real Ouster; so far it found the OS1-64, but recorded only made-up data
-- [ ] Map a recording made with it in motion
 - [x] Trajectory editor, measuring, snapping, path shift and height grips, saving and closing maps, and the methodology
       paper, from lio-sam-offline
 - [x] Scans straightened for the sensor's own travel, from lio-sam-offline: the campus map is closer to GPS
@@ -36,6 +34,13 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
 - [x] GitHub Actions workflow on `windows-2025`
 
 ## Next
+- [ ] Try **Record from Ouster** in the viewer on the real OS1-64, then in motion. So far the viewer found the scanner, but
+      recorded only made-up data; the Python recorder was tried on it standing still
+  - [ ] Connect the scanner's network cable and power; File > Record from Ouster finds it and connects
+  - [ ] Start recording, and allow LIO-SAM Viewer in Windows Firewall when asked (needs an administrator)
+  - [ ] Keep still for 3 seconds with nobody moving close by, then walk slowly; stop, open the recording and run it
+  - [ ] Check the recording (gaps, lost data) and the map
+- [ ] Then publish a release: the latest, v0.4.1, has none of what came with pull request 12
 - [x] Real recording (the campus VLP-16 bag) on Windows: median GPS error 0.274 m, as on Linux; runs are identical
       to the last digit. The path is 9 cm (median) to 34 cm from Linux's, so Windows has its own accepted path:
       [tests/campus](tests/campus/README.md)
