@@ -42,3 +42,18 @@ only rounding, but rounding adds up. Paths compared with the one accepted before
 | Everything new except the start (the long recordings' other fix) | none | 0.307 m |
 | 97d29af | up to 4.3 mm and 0.0003 rad, 588 keyframes | 0.307 m |
 | For comparison: the old, loose start, changed by a meaningless 1% | 589 keyframes instead of 588 | 0.307 m |
+
+## New accepted path (2026-12-28)
+
+lio-sam-offline now corrects each scan for the sensor's own travel while it turns, not only for its rotation. Points
+move, so the path does too, on purpose:
+
+| | Before | Now |
+|---|---|---|
+| Median GPS error | 0.307 m | 0.274 m |
+| Keyframes | 588 | 586 |
+| Two runs on the same machine | identical | identical |
+
+At the same moment the new path is 0.09 m (median) to 0.21 m from the one before, and 0.09 m (median), 0.29 m (90%) and
+0.34 m (max) from Linux's new one, which also has 586 keyframes. Linux's median GPS error is 0.28 m (upstream's README). So
+the two systems are now further apart than before (0.04 m median), at the same accuracy against GPS.

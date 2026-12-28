@@ -191,6 +191,7 @@ $env:PATH = "$(Join-Path $GtsamPrefix 'bin');$env:PATH"
 $Out = Join-Path $BuildDir 'lio-sam'
 $prefixPath = "$(& $cmakePath $GtsamPrefix);$(& $cmakePath $EnvLib)"
 Invoke-InEnv cmake -S $Src -B $Out -G Ninja -Wno-dev '-DCMAKE_BUILD_TYPE=Release' "-DCMAKE_PREFIX_PATH=$prefixPath" `
+  "-DLIO_SAM_REVISION=$($commit.Substring(0, 7))" `
   "-DCMAKE_INSTALL_PREFIX=$(& $cmakePath (Join-Path $BuildDir 'stage'))" "-DBUILD_TESTING=$(if ($SkipTests) { 'OFF' } else { 'ON' })"
 Invoke-InEnv cmake --build $Out -j $Jobs
 
