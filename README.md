@@ -16,6 +16,9 @@ exports maps, and a command line, which is called `lio-sam-offline` on Windows t
 and corrected to a better trajectory, and exchanged as SBET, CSV, TUM and other formats. The viewer also measures
 distances and areas, snaps to walls and corners, edits the path by hand, and records an Ouster lidar.
 
+It maps recordings from Velodyne, Ouster and Livox lidars. **RIEGL is proprietary and will not be supported**: reading its
+`.rxp` and `.rdbx` files needs RIEGL's own libraries, which are not included.
+
 > **Status: early.** Passes the Linux version's tests on Windows 11, and maps one real recording (Velodyne VLP-16, 408 s) as
 > accurately as on Linux: median GPS error 0.274 m ([details](tests/campus/README.md)). Not yet tried on a clean PC.
 > See [TODO.md](TODO.md).
