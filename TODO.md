@@ -18,21 +18,26 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
 - [x] `upstream/` points at lio-sam-offline, pinned to a commit; its Windows changes are upstream, so `patches/` is empty
 - [x] Libraries from conda-forge through pixi; GTSAM 4.2.2 from source with AVX2 to match PCL
 - [x] `build.ps1`: libraries, GTSAM, build, tests, package, in one command
-- [x] All 279 upstream tests pass on Windows 11 (MSVC 14.50), the viewer's included
+- [x] All 342 upstream tests pass on Windows 11 (MSVC 14.50), the viewer's included
 - [x] Presets for tuning the mapping, from lio-sam-offline (Settings > Preset)
 - [x] Trajectory tools, from lio-sam-offline: import, compare, correct and export the path;
       errors at surveyed points in the survey report
 - [x] H and V boxes for each surveyed point, from lio-sam-offline: correct it horizontally, vertically or both
 - [x] Move the whole map onto known control as the last step, from lio-sam-offline: shift and turn, no bending
 - [x] Menu bar and a Help window with a step-by-step guide, from lio-sam-offline; its Install page covers Windows
-- [x] Record an Ouster without ROS, from lio-sam-offline; in the zip's `recorder` folder. Tried on an OS1-64 standing still
+- [x] Record an Ouster without ROS, from lio-sam-offline: with Python from the zip's `recorder` folder (tried on an
+      OS1-64 standing still), and in the viewer
+- [ ] Record in the viewer from a real Ouster; so far it found the OS1-64, but recorded only made-up data
 - [ ] Map a recording made with it in motion
+- [x] Trajectory editor, measuring, snapping, path shift and height grips, saving and closing maps, and the methodology
+      paper, from lio-sam-offline
+- [x] Scans straightened for the sensor's own travel, from lio-sam-offline: the campus map is closer to GPS
 - [x] Portable zip: every DLL, Qt plugins, PROJ data and the C++ runtime, nothing to install
 - [x] GitHub Actions workflow on `windows-2025`
 
 ## Next
-- [x] Real recording (the campus VLP-16 bag) on Windows: median GPS error 0.307 m, as on Linux; runs are identical
-      to the last digit. The path is 4 cm (median) to 15 cm from Linux's, so Windows has its own accepted path:
+- [x] Real recording (the campus VLP-16 bag) on Windows: median GPS error 0.274 m, as on Linux; runs are identical
+      to the last digit. The path is 9 cm (median) to 34 cm from Linux's, so Windows has its own accepted path:
       [tests/campus](tests/campus/README.md)
 - [ ] Try the trajectory tools with a real post-processed GNSS/INS file (such as SBET from POSPac) and real surveyed
       check points; so far only with files made by the tests and by the program itself

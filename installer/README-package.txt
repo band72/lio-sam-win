@@ -6,7 +6,7 @@ everything is in this folder.
 
 Start
 -----
-Double-click "LIO-SAM Viewer.cmd" (or bin\lio-sam-viewer.exe). Choose "Import bag...", pick your recording
+Double-click "LIO-SAM Viewer.cmd" (or bin\lio-sam-viewer.exe). Choose File > "Import bag...", pick your recording
 (.mcap, .db3 or .bag) and lidar, then "Run".
 
 The command line program is bin\lio-sam-offline.exe; run it without arguments for help, for example:
@@ -15,7 +15,10 @@ The command line program is bin\lio-sam-offline.exe; run it without arguments fo
 
 Record an Ouster lidar
 ----------------------
-The folder recorder\ holds a separate program for this. It needs Python (python.org). Copy the folder somewhere of
+In the viewer: File > "Record from Ouster...". When Windows Firewall asks, allow the viewer to use the network;
+without that, no lidar data arrives.
+
+The folder recorder\ holds the same as a script, which needs Python (python.org). Copy the folder somewhere of
 your own first, such as Documents, because an update replaces everything here. Then follow its README.md.
 
 Requirements

@@ -13,10 +13,11 @@
 It has the same two programs as the Linux version: **LIO-SAM Viewer**, the desktop program that builds, corrects and
 exports maps, and a command line, which is called `lio-sam-offline` on Windows too. They read ROS 1 and ROS 2 recordings
 (`.bag`, `.db3`, `.mcap`) directly, so no ROS installation is needed to process them. Paths can be compared with
-and corrected to a better trajectory, and exchanged as SBET, CSV, TUM and other formats.
+and corrected to a better trajectory, and exchanged as SBET, CSV, TUM and other formats. The viewer also measures
+distances and areas, snaps to walls and corners, edits the path by hand, and records an Ouster lidar.
 
 > **Status: early.** Passes the Linux version's tests on Windows 11, and maps one real recording (Velodyne VLP-16, 408 s) as
-> accurately as on Linux: median GPS error 0.307 m ([details](tests/campus/README.md)). Not yet tried on a clean PC.
+> accurately as on Linux: median GPS error 0.274 m ([details](tests/campus/README.md)). Not yet tried on a clean PC.
 > See [TODO.md](TODO.md).
 
 ## Use it
@@ -39,7 +40,11 @@ the report, and works without the internet. The same [guide](https://github.com/
 is on the web, kept with the Linux version; its [Install page](https://github.com/band72/lio-sam-offline/blob/main/docs/guide/install.md#windows-10-and-11)
 has a part for Windows. Run `lio-sam-offline.cmd` (or `bin\lio-sam-offline.exe`) where the guide says `lio-sam-offline`.
 
-**To record an Ouster lidar** without ROS, use the program in the zip's `recorder` folder. It needs Python, and its
+**To record an Ouster lidar** without ROS: in the viewer, **File > Record from Ouster** finds the lidar on the network,
+records it and opens the recording. The first time, Windows Firewall asks whether the viewer may use the network; without
+that, no lidar data arrives. New, and tried only on made-up data so far.
+
+The same as a script, for a computer without a screen, is in the zip's `recorder` folder. It needs Python, and its
 [README](https://github.com/band72/lio-sam-offline/blob/main/plugins/recorder/README.md) says how. Copy the folder somewhere
 of your own first: updating or uninstalling LIO-SAM deletes the program folder.
 

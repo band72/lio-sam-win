@@ -111,7 +111,7 @@ Write-Host 'Ouster recorder'
 # A Python program of its own; its README says how to set it up.
 $recorder = Join-Path $stage 'recorder'
 New-Item -ItemType Directory -Force $recorder | Out-Null
-foreach ($file in 'ouster_record.py', 'requirements.txt', 'os64-indoor.yaml', 'README.md') {
+foreach ($file in 'ouster_record.py', 'requirements.txt', 'README.md') {
   Copy-Item (Join-Path $BuildDir "src\plugins\recorder\$file") $recorder
 }
 
