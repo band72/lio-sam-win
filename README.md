@@ -15,6 +15,8 @@ exports maps, and a command line, which is called `lio-sam-offline` on Windows t
 (`.bag`, `.db3`, `.mcap`) directly, so no ROS installation is needed to process them. Paths can be compared with
 and corrected to a better trajectory, and exchanged as SBET, CSV, TUM and other formats. The viewer also measures
 distances and areas, snaps to walls and corners, edits the path by hand, and records an Ouster lidar.
+After corrections, a map can be rebuilt from its recording with all its points. Every map keeps an audit trail: who changed
+what, when and why.
 
 It maps recordings from Velodyne, Ouster and Livox lidars. **RIEGL is proprietary and will not be supported**: reading its
 `.rxp` and `.rdbx` files needs RIEGL's own libraries, which are not included.
