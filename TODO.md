@@ -15,7 +15,8 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
 | Qt | **6** (conda-forge's VTK uses Qt 6) | Upstream on Ubuntu uses Qt 5; the viewer builds with either |
 
 ## Done
-- [x] `upstream/` points at lio-sam-offline, pinned to a commit; its Windows changes are upstream, so `patches/` is empty
+- [x] `upstream/` points at lio-sam-offline, pinned to a commit; its Windows changes are upstream, except
+      a fix for one test in `patches/`
 - [x] Libraries from conda-forge through pixi; GTSAM 4.2.2 from source with AVX2 to match PCL
 - [x] `build.ps1`: libraries, GTSAM, build, tests, package, in one command
 - [x] All upstream tests pass on Windows 11 (MSVC 14.50), the viewer's included, except one that Windows cannot run (a locked
@@ -52,6 +53,9 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
 - [x] Publish a release: v0.5.0, 2026-12-28. It came before the test above, so it calls Record from Ouster experimental
 - [x] Release v0.6.0, 2026-12-31: rebuilding, the audit trail, LAS and LAZ files, certifying maps, sealing, measuring in 3D
       and localizing
+- [ ] Offer the patch in `patches/` to lio-sam-offline, then delete it here
+- [ ] Next release: lio-sam-offline 0.3.0, with edges and lines over the map, a 0.5 m grid on scanned walls, and at least 20
+      check points for a pass
 - [ ] Try **Certifying map** on a real submittal with real surveyed check points; so far only with made-up ones and with
       scanner positions
 - [ ] Draw an approved area and measure in 3D by hand in the viewer; so far only the automatic tests did

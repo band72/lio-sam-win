@@ -2,7 +2,8 @@
 
 `lio-sam-win` is a derivative of **LIO-SAM** by Tixiao Shan et al. It is the
 Windows version of [lio-sam-offline](https://github.com/band72/lio-sam-offline), a ROS-free rebuild of LIO-SAM for
-Linux. This repository references that one as the `upstream/` git submodule and builds it unchanged.
+Linux. This repository references that one as the `upstream/` git submodule and builds it unchanged,
+apart from what [patches/](patches/README.md) lists.
 
 ## Licenses
 

@@ -22,6 +22,7 @@ The viewer also opens LAS and LAZ files from other programs, to look at and meas
 LAS or LAZ, can be checked against surveyed points, a whole folder at a time (**Tools > Certifying map**). Finished files
 can be listed in a signature file to print, sign and seal; it shows later whether one was changed. A check can be limited to
 an outlined part of the site, and **Localize** puts the finished map into other coordinates, such as a site's own grid.
+Edges and lines from a PLY file can be drawn over a map and measured to.
 
 It maps recordings from Velodyne, Ouster and Livox lidars. **RIEGL is proprietary and will not be supported**: reading its
 `.rxp` and `.rdbx` files needs RIEGL's own libraries, which are not included.
@@ -89,7 +90,7 @@ The first build takes about 30 minutes and needs the internet: it installs about
 | Path | Purpose |
 |---|---|
 | `upstream/` | the source code, shared with the Linux version: git submodule of [lio-sam-offline](https://github.com/band72/lio-sam-offline), pinned to a commit. Not changed here |
-| `patches/` | changes only Windows needs, applied to a copy of `upstream/` at build time. None now: lio-sam-offline has them all; see [patches/](patches/README.md) |
+| `patches/` | changes only Windows needs, applied to a copy of `upstream/` at build time. Now one, for a test; see [patches/](patches/README.md) |
 | `pixi.toml`, `pixi.lock` | the libraries, from conda-forge: PCL, OpenCV, Eigen, Boost, TBB, PROJ, Qt 6, VTK and others |
 | `deps/gtsam/` | GTSAM 4.2.2, built from source to match conda-forge's PCL; see [why](deps/gtsam/README.md) |
 | `build.ps1` | builds everything: libraries, GTSAM, the programs, the tests |
