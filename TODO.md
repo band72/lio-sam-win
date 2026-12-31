@@ -50,8 +50,11 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
   - [ ] Keep still for 3 seconds with nobody moving close by, then walk slowly; stop, open the recording and run it
   - [ ] Check the recording (gaps, lost data) and the map
 - [x] Publish a release: v0.5.0, 2026-12-28. It came before the test above, so it calls Record from Ouster experimental
-- [ ] Next release: rebuilding, the audit trail, LAS and LAZ files, certifying maps, sealing,
-      measuring in 3D and localizing
+- [x] Release v0.6.0, 2026-12-31: rebuilding, the audit trail, LAS and LAZ files, certifying maps, sealing, measuring in 3D
+      and localizing
+- [ ] Try **Certifying map** on a real submittal with real surveyed check points; so far only with made-up ones and with
+      scanner positions
+- [ ] Draw an approved area and measure in 3D by hand in the viewer; so far only the automatic tests did
 - [x] Real recording (the campus VLP-16 bag) on Windows: median GPS error 0.274 m, as on Linux; runs are identical
       to the last digit. The path is 9 cm (median) to 34 cm from Linux's, so Windows has its own accepted path:
       [tests/campus](tests/campus/README.md)
