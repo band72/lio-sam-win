@@ -18,6 +18,11 @@ distances and areas, snaps to walls and corners, edits the path by hand, and rec
 After corrections, a map can be rebuilt from its recording with all its points. Every map keeps an audit trail: who changed
 what, when and why.
 
+The viewer also opens LAS and LAZ files from other programs, to look at and measure in 3D. Submitted maps, and any maker's
+LAS or LAZ, can be checked against surveyed points, a whole folder at a time (**Tools > Certifying map**). Finished files
+can be listed in a signature file to print, sign and seal; it shows later whether one was changed. A check can be limited to
+an outlined part of the site, and **Localize** puts the finished map into other coordinates, such as a site's own grid.
+
 It maps recordings from Velodyne, Ouster and Livox lidars. **RIEGL is proprietary and will not be supported**: reading its
 `.rxp` and `.rdbx` files needs RIEGL's own libraries, which are not included.
 
