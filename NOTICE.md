@@ -60,5 +60,10 @@ Eigen, Boost, TBB, PROJ, Qt 6 (LGPL 3, as unmodified DLLs), VTK and others from 
 C++ runtime. `installer/package.ps1` lists each bundled DLL with its package, version and licence, followed by
 the licence texts, in `THIRD_PARTY_NOTICES.txt` in the package.
 
+Two libraries are compiled into the programs, so they are not among the DLLs: [MCAP](https://github.com/foxglove/mcap)
+(MIT, © Foxglove Technologies Inc) and [laz-perf](https://github.com/hobuinc/laz-perf) 3.4.0 (Apache License 2.0), which
+lio-sam-offline changes so that a damaged LAZ file gives an error (`cmake/patch-lazperf.cmake` there). Their licences are in
+the package's `licenses` folder.
+
 The GTSAM patches in `deps/gtsam/patches/` come from the conda-forge GTSAM feedstock (BSD 3-Clause, © conda-forge
 contributors), see [deps/gtsam/patches/LICENSE-conda-forge-gtsam-feedstock.txt](deps/gtsam/patches/LICENSE-conda-forge-gtsam-feedstock.txt).

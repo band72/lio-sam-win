@@ -124,6 +124,10 @@ Copy-Item (Join-Path $Root 'licenses\*') $docs
 Copy-Item (Join-Path $Root 'deps\gtsam\patches\LICENSE-conda-forge-gtsam-feedstock.txt') $docs
 Copy-Item (Join-Path $GtsamPrefix 'share\licenses\gtsam\LICENSE') (Join-Path $docs 'GTSAM-LICENSE.txt')
 Copy-Item (Join-Path $GtsamPrefix 'share\licenses\gtsam\LICENSE.BSD') (Join-Path $docs 'GTSAM-LICENSE.BSD.txt')
+# Compiled into the programs, so they are not among the DLLs that third-party-notices.ps1 lists.
+$deps = Join-Path $BuildDir 'lio-sam\_deps'
+Copy-Item (Join-Path $deps 'mcap-src\LICENSE') (Join-Path $docs 'MCAP-MIT.txt')
+Copy-Item (Join-Path $deps 'lazperf-src\COPYING') (Join-Path $docs 'laz-perf-Apache-2.0.txt')
 & (Join-Path $PSScriptRoot 'third-party-notices.ps1') -Bin $bin -EnvDir $EnvDir -Out (Join-Path $stage 'THIRD_PARTY_NOTICES.txt')
 if (-not $?) { throw 'third-party notices failed' }
 Copy-Item (Join-Path $PSScriptRoot 'README-package.txt') (Join-Path $stage 'README.txt')

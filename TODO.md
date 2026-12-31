@@ -18,7 +18,8 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
 - [x] `upstream/` points at lio-sam-offline, pinned to a commit; its Windows changes are upstream, so `patches/` is empty
 - [x] Libraries from conda-forge through pixi; GTSAM 4.2.2 from source with AVX2 to match PCL
 - [x] `build.ps1`: libraries, GTSAM, build, tests, package, in one command
-- [x] All 363 upstream tests pass on Windows 11 (MSVC 14.50), the viewer's included
+- [x] All upstream tests pass on Windows 11 (MSVC 14.50), the viewer's included, except one that Windows cannot run (a locked
+      folder)
 - [x] Presets for tuning the mapping, from lio-sam-offline (Settings > Preset)
 - [x] Trajectory tools, from lio-sam-offline: import, compare, correct and export the path;
       errors at surveyed points in the survey report
@@ -33,6 +34,11 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
 - [x] Rebuild a map from its recording along the corrected path, and an audit trail of every change, from lio-sam-offline.
       Tried on the campus recording: rebuilt in 34 s with 27 million points instead of 5 million, and the trail checked by a
       separate program
+- [x] LAS and LAZ files, certifying maps or an outlined part of one, signature files, measuring in 3D, adding and snapping
+      path nodes, and localizing the finished map, from lio-sam-offline. Tried with the zip's programs on five real LAZ
+      scans of another maker (names with special characters too), a folder that may not be read, a file changed after
+      sealing, and the campus map
+- [x] Licences of MCAP and laz-perf, which are compiled into the programs, in the zip
 - [x] Portable zip: every DLL, Qt plugins, PROJ data and the C++ runtime, nothing to install
 - [x] GitHub Actions workflow on `windows-2025`
 
@@ -44,7 +50,8 @@ ROS, DDS, colcon, RViz2 and the ROS 2 Windows packages are no longer needed.
   - [ ] Keep still for 3 seconds with nobody moving close by, then walk slowly; stop, open the recording and run it
   - [ ] Check the recording (gaps, lost data) and the map
 - [x] Publish a release: v0.5.0, 2026-12-28. It came before the test above, so it calls Record from Ouster experimental
-- [ ] Next release: rebuilding and the audit trail
+- [ ] Next release: rebuilding, the audit trail, LAS and LAZ files, certifying maps, sealing,
+      measuring in 3D and localizing
 - [x] Real recording (the campus VLP-16 bag) on Windows: median GPS error 0.274 m, as on Linux; runs are identical
       to the last digit. The path is 9 cm (median) to 34 cm from Linux's, so Windows has its own accepted path:
       [tests/campus](tests/campus/README.md)

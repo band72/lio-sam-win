@@ -46,7 +46,7 @@ $sb = New-Object System.Text.StringBuilder
 [void]$sb.AppendLine('The libraries below come from conda-forge (https://conda-forge.org), unchanged, except GTSAM, which is')
 [void]$sb.AppendLine('built from its source with the patches in deps\gtsam\patches of lio-sam-win. Files not listed here')
 [void]$sb.AppendLine('(lio-sam-offline.exe, lio-sam-viewer.exe, gtsam.dll and the Microsoft C++ runtime) are described in')
-[void]$sb.AppendLine('NOTICE.md and the licenses folder.')
+[void]$sb.AppendLine('NOTICE.md and the licenses folder, and so are MCAP and laz-perf, which are compiled into the two programs.')
 [void]$sb.AppendLine('')
 foreach ($name in $used.Keys) {
   $p = $packages[$name]
