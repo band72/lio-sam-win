@@ -185,19 +185,21 @@ Write-Host "upstream $($commit.Substring(0, 7))$(if ($patches.Count) { " with $(
 
 # --- Build ------------------------------------------------------------------------------------------------
 Write-Step 'Build'
-# GTSAM's DLL through PATH: the build already runs the test program, to list its tests. The package puts
-# every DLL beside the programs instead.
+# GTSAM's DLL through PATH, for the tests. The package puts every DLL beside the programs instead.
 $env:PATH = "$(Join-Path $GtsamPrefix 'bin');$env:PATH"
 $Out = Join-Path $BuildDir 'lio-sam'
 $prefixPath = "$(& $cmakePath $GtsamPrefix);$(& $cmakePath $EnvLib)"
 Invoke-InEnv cmake -S $Src -B $Out -G Ninja -Wno-dev '-DCMAKE_BUILD_TYPE=Release' "-DCMAKE_PREFIX_PATH=$prefixPath" `
-  "-DLIO_SAM_REVISION=$($commit.Substring(0, 7))" `
+  "-DLIO_SAM_REVISION=$($commit.Substring(0, 7))" '-DCMAKE_GTEST_DISCOVER_TESTS_DISCOVERY_MODE=PRE_TEST' `
   "-DCMAKE_INSTALL_PREFIX=$(& $cmakePath (Join-Path $BuildDir 'stage'))" "-DBUILD_TESTING=$(if ($SkipTests) { 'OFF' } else { 'ON' })"
 Invoke-InEnv cmake --build $Out -j $Jobs
 
 
 if (-not $SkipTests) {
   Write-Step 'Tests'
+  # CMake gives the test program 5 seconds to list its tests. Its first start can take longer on a slow or busy
+  # computer, so it is started once before, without a limit, and listed after the build rather than during it.
+  Invoke-InEnv (Join-Path $Out 'lio_sam_tests.exe') --gtest_list_tests | Out-Null
   Invoke-InEnv ctest --test-dir $Out --output-on-failure -j $Jobs --timeout 900
 }
 
