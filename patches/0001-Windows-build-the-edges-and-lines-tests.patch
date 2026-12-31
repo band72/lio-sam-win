@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Antigravity Bot <bot@example.com>
+Date: Thu, 31 Dec 2026 16:00:55 -0500
+Subject: [PATCH] Windows: build the edges and lines tests
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ tests/test_edges.cpp | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/tests/test_edges.cpp b/tests/test_edges.cpp
+index 94819d3..7e819ac 100644
+--- a/tests/test_edges.cpp
++++ b/tests/test_edges.cpp
+@@ -1,5 +1,5 @@
+ #include <gtest/gtest.h>
+-#include <unistd.h>
++#include "../src/platform.hpp"
+ 
+ #include <cstring>
+ #include <filesystem>
+@@ -14,7 +14,8 @@ using V = Eigen::Vector3d;
+ namespace {
+ 
+ std::string file(const std::string& name, const std::string& text) {
+-  const auto path = (std::filesystem::temp_directory_path() / ("edges_" + std::to_string(getpid()) + "_" + name)).string();
++  const auto path =
++      (std::filesystem::temp_directory_path() / ("edges_" + std::to_string(platform::processId()) + "_" + name)).string();
+   std::ofstream(path, std::ios::binary) << text;
+   return path;
+ }
